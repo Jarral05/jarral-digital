@@ -3,6 +3,23 @@
 All notable changes to this project.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## [1.10.1] - 2026-12-27
+
+### Added
+- Homepage: "How your payment stays safe" shows for every step what a client
+  pays and what they already have. The Contact page links to it.
+
+### Changed
+- The answer to "How do payments work?" names the written agreement and the invoices.
+
+### Security
+- An address with a disguised `author` (for example `?%61uthor=2`) no longer
+  shows an author's login name. Addresses such as `?utm_author=5` work again.
+- The server no longer tells visitors its PHP version.
+
+### Fixed
+- The row of examples no longer switches every example off when it has no width yet.
+
 ## [1.10.0] - 2026-12-27
 
 ### Added

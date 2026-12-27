@@ -265,7 +265,8 @@
 		track.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { stop(); } });
 		track.addEventListener('scroll', function () {
 			clearTimeout(settle);
-			settle = setTimeout(function () { mark(Math.round(track.scrollLeft / track.clientWidth)); }, 120);
+			// No width while the row is hidden, and 0 / 0 would switch every example off.
+			settle = setTimeout(function () { if (track.clientWidth) { mark(Math.round(track.scrollLeft / track.clientWidth)); } }, 120);
 		});
 		window.addEventListener('resize', function () { track.scrollTo({ left: current * track.clientWidth }); });
 		row.addEventListener('mouseenter', function () { hovered = true; });

@@ -109,7 +109,7 @@ function jd_get_faqs() {
 		array( 'q' => 'What if I need changes after launch?',  'a' => 'Thirty days of fixes are included with every project. After that, a care plan covers ongoing changes.' ),
 		array( 'q' => 'How do we communicate?',                'a' => 'Email and a shared project board. I send recorded walkthroughs so you can watch progress whenever it suits you rather than working around time zones. If you would rather talk it through, I am happy to jump on a call.' ),
 		array( 'q' => 'Can we get on a call before I commit?', 'a' => 'Yes. Send your details through the form and ask for a call, and I will send times that work across your time zone.' ),
-		array( 'q' => 'How do payments work?',                 'a' => 'Fifty percent to begin, fifty on completion. Larger projects split into milestones.' ),
+		array( 'q' => 'How do payments work?',                 'a' => 'Fifty percent to begin, fifty on completion. Larger projects split into milestones. You get a written agreement before you pay anything, and an invoice for every payment.' ),
 		array( 'q' => 'What if it does not work out?',         'a' => 'If you are not happy after the first milestone, you keep the work completed and we stop there.' ),
 	);
 }

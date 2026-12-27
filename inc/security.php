@@ -69,11 +69,10 @@ add_filter( 'xmlrpc_methods', 'jd_remove_pingback_methods' );
  * An attacker who knows the username only needs the password.
  */
 function jd_block_author_scan() {
-	if ( is_admin() ) {
-		return;
-	}
-	if ( isset( $_SERVER['QUERY_STRING'] ) && preg_match( '/author=([0-9]*)/i', sanitize_text_field( wp_unslash( $_SERVER['QUERY_STRING'] ) ) ) ) {
-		wp_safe_redirect( home_url(), 301 );
+	// PHP has already decoded these, so ?%61uthor=1 is caught as well. A search
+	// on the raw address missed it, and also caught ?utm_author=5 by mistake.
+	if ( ! is_admin() && ( isset( $_GET['author'] ) || isset( $_POST['author'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- only looks whether it is there.
+		wp_safe_redirect( home_url( '/' ), 301 );
 		exit;
 	}
 }
@@ -156,6 +155,16 @@ function jd_security_headers( $headers ) {
 	return $headers;
 }
 add_filter( 'wp_headers', 'jd_security_headers' );
+
+/**
+ * Stop announcing the PHP version, for the same reason as the WordPress one.
+ */
+add_action(
+	'send_headers',
+	function () {
+		header_remove( 'X-Powered-By' );
+	}
+);
 
 /**
  * Strip oEmbed discovery and emoji scripts.

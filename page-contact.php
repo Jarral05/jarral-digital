@@ -41,7 +41,8 @@ while ( have_posts() ) :
 					</ul>
 					<p class="contact-meta">
 						Prefer email? <a href="mailto:<?php echo esc_attr( jd_contact_email() ); ?>"><?php echo esc_html( jd_contact_email() ); ?></a><br>
-						Working across US, UK, European and Gulf time zones.
+						Working across US, UK, European and Gulf time zones.<br>
+						<a href="<?php echo esc_url( home_url( '/#payment' ) ); ?>">How your payment stays safe</a>
 					</p>
 				</div>
 

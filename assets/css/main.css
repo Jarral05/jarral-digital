@@ -1177,6 +1177,20 @@ html{scroll-padding-top:76px}
 @media (min-width:900px){
   .ss-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}
 }
+/* homepage: what you pay and what you hold, moment by moment */
+.pay{list-style:none;margin:0;padding:0;border-top:2px solid var(--pine)}
+.pay>li{padding:22px 0;border-bottom:1px solid var(--line);display:grid;gap:12px}
+.pay h3{font-size:clamp(19px,2vw,22px)}
+.pay dl{margin:0;display:grid;gap:12px}
+.pay dt{font-size:15px;color:var(--ink-soft)}
+.pay dd{margin:2px 0 0;font-size:17px}
+.pay div:first-child dd{font-weight:600;color:var(--pine)}
+.pay-more{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px;font-size:17px}
+@media (min-width:768px){
+  .pay>li{grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:40px}
+  .pay dl{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px}
+  .pay-more{grid-template-columns:1fr 1fr;gap:56px}
+}
 @media (prefers-reduced-motion:reduce){
   .cr *,.cr *::after,.cr *::before,.me{animation:none!important}
   .cr.js .cs:not(.on) :is(.hx-q,.hx-a,.hx-n){opacity:1}

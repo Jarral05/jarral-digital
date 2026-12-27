@@ -26,6 +26,7 @@ get_header();
 	get_template_part( 'template-parts/home/estimator' );
 	get_template_part( 'template-parts/home/work' );
 	get_template_part( 'template-parts/home/start-small' );
+	get_template_part( 'template-parts/home/payment' );
 	get_template_part( 'template-parts/home/about' );
 	get_template_part( 'template-parts/home/faq' );
 	get_template_part( 'template-parts/home/contact' );

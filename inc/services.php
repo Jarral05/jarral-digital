@@ -209,7 +209,7 @@ function jd_service_catalog() {
 			'faqs'     => array(
 				array( 'q' => 'Can the PDFs use my branding?', 'a' => 'Yes. Your logo, colours and wording go into the template, so every document looks like it came from you.' ),
 				array( 'q' => 'How long does it take?', 'a' => 'It depends on how many forms and documents are involved. You get the timeline in writing with the scope, before any work starts.' ),
-				array( 'q' => 'How do payments work?', 'a' => 'Fifty percent to begin, fifty on completion. Larger projects split into milestones.' ),
+				array( 'q' => 'How do payments work?', 'a' => 'Fifty percent to begin, fifty on completion. Larger projects split into milestones. You get a written agreement before you pay anything, and an invoice for every payment.' ),
 				array( 'q' => 'What if I need changes after launch?', 'a' => 'Thirty days of fixes are included with every project. After that, a care plan covers ongoing changes.' ),
 			),
 			'form'     => array(
@@ -331,7 +331,7 @@ function jd_service_catalog() {
 				array( 'q' => 'Will it make things up?', 'a' => 'Answers are limited to your own documents, and it is tested against your real questions before it goes live.' ),
 				array( 'q' => 'What does it cost to run?', 'a' => 'AI services charge by usage, separately from the build. You get an estimate of the monthly running cost with the scope.' ),
 				array( 'q' => 'How long does it take?', 'a' => 'It depends on the documents and tools involved. You get the timeline in writing with the scope, before any work starts.' ),
-				array( 'q' => 'How do payments work?', 'a' => 'Fifty percent to begin, fifty on completion. Larger projects split into milestones.' ),
+				array( 'q' => 'How do payments work?', 'a' => 'Fifty percent to begin, fifty on completion. Larger projects split into milestones. You get a written agreement before you pay anything, and an invoice for every payment.' ),
 			),
 			'form'     => array(
 				'h' => 'Tell me what eats your team’s time',
