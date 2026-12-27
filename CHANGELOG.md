@@ -3,6 +3,14 @@
 All notable changes to this project.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## [1.10.3] - 2026-12-27
+
+### Added
+- A working sample at `/account-form-sample/`: a contractor account form with
+  signature, certificate upload and a finished PDF, made in the visitor's own
+  browser. Nothing is sent or stored. It is not in the menu or the sitemap and
+  search engines are asked not to list it. pdf-lib 1.17.1 (MIT) ships with it.
+
 ## [1.10.2] - 2026-12-27
 
 ### Changed

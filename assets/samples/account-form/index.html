@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Contractor account form: a working sample</title>
+<link rel="stylesheet" href="form.css">
+</head>
+<body>
+<p class="note"><b>Working sample.</b> Harrow Creek Supply is a made-up company. What you type stays on this device: nothing is sent or saved.</p>
+
+<header class="shop">
+	<div class="wide">
+		<p class="shop-name">Harrow Creek Supply</p>
+		<p class="shop-what">Lumber, hardware and tools for the trade</p>
+	</div>
+</header>
+
+<main class="wide desk">
+	<section class="sheet" aria-labelledby="title">
+		<div id="asking">
+			<h1 id="title">Open a contractor account</h1>
+			<p class="lead">Buy today, pay by monthly invoice. No printing, no scanning.</p>
+			<button type="button" class="link" id="example">Skip the typing: fill in an example</button>
+
+			<p class="where" id="where" aria-live="polite">Step 1 of 4</p>
+			<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+			<form id="form" novalidate autocomplete="on">
+				<fieldset data-step="Your business">
+					<legend tabindex="-1">Your business</legend>
+					<div class="f"><label for="biz">Business name</label><input id="biz" maxlength="90" autocomplete="organization" data-need="Please type your business name."></div>
+					<div class="f"><label for="work">Kind of work</label>
+						<select id="work" data-need="Please choose your kind of work.">
+							<option value="">Choose one</option><option>General contractor</option><option>Framing and carpentry</option><option>Roofing</option><option>Electrical</option><option>Plumbing and heating</option><option>Landscaping</option><option>Property maintenance</option><option>Something else</option>
+						</select></div>
+					<div class="f"><label for="street">Street address</label><input id="street" maxlength="90" autocomplete="street-address" data-need="Please type your street address."></div>
+					<div class="row">
+						<div class="f grow"><label for="city">City</label><input id="city" maxlength="50" autocomplete="address-level2" data-need="Please type your city."></div>
+						<div class="f small"><label for="state">State</label><select id="state" autocomplete="address-level1" data-need="Please choose a state."></select></div>
+						<div class="f small"><label for="zip">ZIP code</label><input id="zip" maxlength="10" inputmode="numeric" autocomplete="postal-code" data-need="Please type your ZIP code." data-like="zip"></div>
+					</div>
+					<div class="f"><label for="phone">Business phone</label><input id="phone" type="tel" maxlength="25" autocomplete="tel" data-need="Please type your phone number." data-like="phone"></div>
+				</fieldset>
+
+				<fieldset data-step="People we can talk to" hidden>
+					<legend tabindex="-1">People we can talk to</legend>
+					<div class="f"><label for="who">Who looks after the bills?</label><input id="who" maxlength="70" autocomplete="name" data-need="Please type a name."></div>
+					<div class="f"><label for="mail">Email for invoices</label><input id="mail" type="email" maxlength="120" autocomplete="email" data-need="Please type an email address." data-like="mail"></div>
+					<div class="f"><label for="buyers">Who else may buy on this account? <span>Optional, one name per line</span></label><textarea id="buyers" rows="3" maxlength="800"></textarea></div>
+					<p class="sub">Two suppliers who know you</p>
+					<div class="row">
+						<div class="f grow"><label for="ref1">First supplier</label><input id="ref1" maxlength="70" data-need="Please type a supplier's name."></div>
+						<div class="f mid"><label for="ref1tel">Their phone</label><input id="ref1tel" type="tel" maxlength="25" data-need="Please type their phone number." data-like="phone"></div>
+					</div>
+					<div class="row">
+						<div class="f grow"><label for="ref2">Second supplier</label><input id="ref2" maxlength="70" data-need="Please type a supplier's name."></div>
+						<div class="f mid"><label for="ref2tel">Their phone</label><input id="ref2tel" type="tel" maxlength="25" data-need="Please type their phone number." data-like="phone"></div>
+					</div>
+				</fieldset>
+
+				<fieldset data-step="Sales tax" hidden>
+					<legend tabindex="-1">Sales tax</legend>
+					<div class="f" id="tax-f" role="radiogroup" aria-labelledby="tax-q">
+						<p class="q" id="tax-q">Do you have a tax exemption or resale certificate?</p>
+						<label class="pick"><input type="radio" name="tax" value="No"> No, charge sales tax</label>
+						<label class="pick"><input type="radio" name="tax" value="Yes"> Yes, I'll add it now</label>
+					</div>
+					<div class="f" id="cert-f" hidden>
+						<label for="cert">Photo or PDF of the certificate</label>
+						<input id="cert" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
+						<p class="hint" id="cert-says">Taking a photo with your phone is fine. The file stays on this device.</p>
+						<button type="button" class="link" id="cert-example">Use an example certificate</button>
+					</div>
+				</fieldset>
+
+				<fieldset data-step="Terms and signature" hidden>
+					<legend tabindex="-1">Terms and signature</legend>
+					<div class="terms" tabindex="0" role="region" aria-label="Account terms">
+						<p><b>Sample terms.</b> On a real form, your own wording goes here, word for word.</p>
+						<ol id="terms">
+							<li>Invoices are due 30 days after the invoice date.</li>
+							<li>Only the people named on this form may buy on the account.</li>
+							<li>The business tells the supplier when its address or the people who may buy change.</li>
+						</ol>
+					</div>
+					<div class="row">
+						<div class="f grow"><label for="signer">Your full name</label><input id="signer" maxlength="70" autocomplete="name" data-need="Please type your full name."></div>
+						<div class="f mid"><label for="role">Your position</label><input id="role" maxlength="50" placeholder="Owner" autocomplete="organization-title" data-need="Please type your position."></div>
+					</div>
+					<div class="f" id="sign-f">
+						<div class="sign-top"><p class="q" id="sign-q">Sign here with your finger or mouse</p><button type="button" class="link" id="sign-type">Type it instead</button></div>
+						<div class="pad" id="pad"><canvas id="ink" role="img" aria-label="Drawing area for your signature. You can also use the button: type it instead."></canvas><span class="x" aria-hidden="true">&times;</span><button type="button" class="link" id="wipe" hidden>Clear</button></div>
+						<input id="typed" class="typed" maxlength="70" aria-label="Type your name as your signature" hidden>
+					</div>
+					<div class="f" id="agree-f"><label class="pick"><input type="checkbox" id="agree"> I agree to the terms, and I may sign for this business</label></div>
+				</fieldset>
+
+				<p class="stop" id="stop" role="alert" hidden></p>
+				<div class="go"><button type="button" class="back" id="back" hidden>Back</button><button type="submit" class="next" id="next">Next</button></div>
+			</form>
+		</div>
+
+		<div id="done" hidden>
+			<h1 id="done-title" tabindex="-1">Signed and complete</h1>
+			<p class="lead" id="done-says"></p>
+			<p class="files"><a class="next" id="open" target="_blank">Open the PDF</a><a class="back" id="save">Download it</a></p>
+			<h2>What happens on a real website</h2>
+			<ul class="real">
+				<li>The finished PDF goes straight to your accounts office.</li>
+				<li>Your customer gets a copy by email.</li>
+				<li>A form with a missing answer or no signature can't be sent.</li>
+			</ul>
+			<div class="ours">
+				<h2>Your own form, on your own website</h2>
+				<p>Your questions, your terms, your colors. One fixed price: $480, half to start and half after you've tested it.</p>
+				<p><a class="next" href="https://jarraldigital.com/contact/">Ask about your form</a></p>
+				<p class="hint">Made by Jarral Digital.</p>
+			</div>
+			<button type="button" class="link" id="again">Start again with an empty form</button>
+		</div>
+	</section>
+
+	<aside class="copy" aria-label="Office copy, fills in while you type">
+		<div class="copy-in">
+			<p class="copy-top"><b>Office copy</b><span id="count"></span></p>
+			<dl id="copy"></dl>
+			<p class="copy-sign"><span>Signature</span><svg id="copy-ink" viewBox="0 0 600 180" aria-hidden="true"></svg></p>
+		</div>
+	</aside>
+</main>
+
+<script src="pdf.js"></script>
+<script src="form.js"></script>
+</body>
+</html>
