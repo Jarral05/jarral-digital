@@ -3,6 +3,13 @@
 All notable changes to this project.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## [1.10.2] - 2026-12-27
+
+### Changed
+- Homepage: the six projects are chosen by hand instead of the six newest. If
+  one of them is renamed or removed, the newest other project takes its place.
+- Homepage: the line above the projects says "for service businesses".
+
 ## [1.10.1] - 2026-12-27
 
 ### Added
