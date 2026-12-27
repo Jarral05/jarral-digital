@@ -1,7 +1,7 @@
 /**
  * Jarral Digital - front-end behaviour.
  *
- * The mobile drawer, the estimator, the work filter, and switching on
+ * The mobile drawer, the estimator, the demo films, the work filter, and switching on
  * smooth scrolling once the page has loaded.
  * No framework, no dependencies, no build step. Roughly 3KB.
  */
@@ -211,6 +211,41 @@
 			}
 		};
 	}
+
+	/* ------------------------------------------------------------------
+	   Demo films
+
+	   One clear button instead of the browser's small controls, which come
+	   back once the film runs. Starting one film pauses the others.
+	   ------------------------------------------------------------------ */
+	var films = [].slice.call(document.querySelectorAll('.demo-film'));
+
+	films.forEach(function (film) {
+		var play = document.createElement('button');
+		var label = document.createElement('span');
+		play.type = 'button';
+		play.className = 'demo-play';
+		play.setAttribute('aria-label', 'Watch the ' + film.getAttribute('aria-label'));
+		label.textContent = 'Watch the demo';
+		play.appendChild(label);
+		film.controls = false;
+		film.parentNode.appendChild(play);
+
+		play.addEventListener('click', function () {
+			play.remove();
+			film.controls = true;
+			film.focus();
+			var started = film.play();
+			// If the browser refuses, the controls are there to try again.
+			if (started && started.catch) { started.catch(function () {}); }
+		});
+
+		film.addEventListener('play', function () {
+			films.forEach(function (other) {
+				if (other !== film) { other.pause(); }
+			});
+		});
+	});
 
 	/* ------------------------------------------------------------------
 	   Work filter

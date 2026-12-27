@@ -24,6 +24,41 @@ function jd_get_hero_stats() {
 }
 
 /**
+ * Homepage demos. 'file' is the name of the film, picture and captions in
+ * assets/demos/. A demo with no 'live' address gets a contact button instead.
+ *
+ * @return array<int,array{file:string,for:string,h:string,p:string,live:string,story:string}>
+ */
+function jd_get_demos() {
+	return array(
+		array(
+			'file'  => 'ai-front-desk',
+			'for'   => 'For clinics and local businesses',
+			'h'     => 'AI front desk',
+			'p'     => 'Answers visitors from the business’s own facts, takes booking requests and shows the owner every lead.',
+			'live'  => 'https://ai-front-desk.jarraldigital.com/',
+			'story' => '/work/ai-front-desk-demo/',
+		),
+		array(
+			'file'  => 'online-booking',
+			'for'   => 'For salons, coaches and studios',
+			'h'     => 'Online booking',
+			'p'     => 'Customers pick a service, a day and a free time. The owner sees the whole day on one page.',
+			'live'  => '',
+			'story' => '',
+		),
+		array(
+			'file'  => 'client-portal',
+			'for'   => 'For firms with private client work',
+			'h'     => 'Client portal',
+			'p'     => 'Each client signs in and sees only their own projects, documents and invoices.',
+			'live'  => 'https://portal-demo.jarraldigital.com/',
+			'story' => '/work/client-portal-demo/',
+		),
+	);
+}
+
+/**
  * Hero working terms, set as one line under the buttons.
  *
  * @return array<int,string>

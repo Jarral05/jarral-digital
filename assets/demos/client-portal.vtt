@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:03.500
+This is a client portal demo I built.
+
+00:00:03.600 --> 00:00:07.000
+Everything in it is made up, and every visitor gets their own private copy.
+
+00:00:07.600 --> 00:00:11.900
+New people sign up and confirm their address. Weak passwords are refused.
+
+00:00:12.800 --> 00:00:15.800
+They start as a customer, with no access to anyone's work.
+
+00:00:23.100 --> 00:00:30.500
+An admin decides what each person sees. I'll give Shane one client: Alder and Finch.
+
+00:00:34.500 --> 00:00:40.700
+Shane now sees Alder and Finch projects, and nothing from any other client.
+
+00:00:42.900 --> 00:00:45.100
+This is what most portals get wrong.
+
+00:00:45.300 --> 00:00:50.900
+The browser tries seven ways to reach another client's data, and the server blocks every one.
+
+00:00:51.600 --> 00:00:58.700
+There's two-step sign-in with an authenticator app, password reset and private file sharing too.
+
+00:00:59.200 --> 00:01:06.800
+Built with MongoDB, Express, React and Node, and checked by automated tests that try to break it.

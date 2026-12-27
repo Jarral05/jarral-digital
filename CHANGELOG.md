@@ -3,6 +3,15 @@
 All notable changes to this project.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## [1.9.0] - 2026-12-27
+
+### Added
+- Homepage: a "See it working" section under the hero, with three short films
+  (AI front desk, online booking, client portal), captions, and links to the
+  live demos and their project pages. The films ship with the theme in
+  `assets/demos/` and load only when a visitor presses play. No outside
+  service and no cookies.
+
 ## [1.8.13] - 2026-11-05
 
 ### Added
