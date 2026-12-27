@@ -9,9 +9,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$jd_o = jd_services_overview();
+$jd_o    = jd_services_overview();
+$jd_live = empty( $args['analysis'] ); // The editor counts the page's own words, not the examples.
 
-get_template_part( 'template-parts/service/hero', null, $jd_o['hero'] + array( 'more' => array( 'See all services', '#services' ) ) );
+get_template_part( 'template-parts/service/hero', null, $jd_o['hero'] + array( 'more' => array( 'See all services', '#services' ), 'aside' => $jd_live ? jd_part( 'template-parts/example-row' ) : '' ) );
 ?>
 
 <section class="band" id="services">
@@ -60,7 +61,7 @@ get_template_part( 'template-parts/service/hero', null, $jd_o['hero'] + array( '
 </section>
 
 <?php
-get_template_part( 'template-parts/service/steps', null, $jd_o['steps'] );
+get_template_part( 'template-parts/service/steps', null, $jd_o['steps'] + array( 'scene' => $jd_live ? 'site' : '' ) );
 get_template_part( 'template-parts/service/faq', null, array( 'faqs' => $jd_o['faqs'] ) );
 get_template_part(
 	'template-parts/service/form',

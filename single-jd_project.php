@@ -1,7 +1,7 @@
 <?php
 /**
- * One project's own page, /work/project-name/. The screenshot, then the
- * write-up beside a card of project facts, in the same shape as the service
+ * One project's own page, /work/project-name/. The screenshot in the hero, then
+ * the write-up beside a card of project facts, in the same shape as the service
  * pages' details section.
  *
  * @package JarralDigital
@@ -32,16 +32,13 @@ while ( have_posts() ) :
 					'title'  => get_the_title(),
 					'lede'   => has_excerpt() ? get_the_excerpt() : '',
 					'meta'   => array_filter( array_merge( array( $jd_type ), $jd_terms ) ),
+					'aside'  => jd_cover( 'jd-project' ),
 				)
 			);
 			?>
 
 			<section class="band">
 				<div class="wrap">
-					<?php if ( has_post_thumbnail() ) : ?>
-						<figure class="doc-figure"><?php the_post_thumbnail( 'jd-project' ); ?></figure>
-					<?php endif; ?>
-
 					<div class="cols">
 						<div class="prose">
 							<?php the_content(); ?>

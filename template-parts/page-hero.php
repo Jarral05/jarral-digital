@@ -1,7 +1,8 @@
 <?php
 /**
  * Inner page hero: the homepage hero's pine band, cut down to a breadcrumb,
- * a heading, an optional intro and an optional row of facts.
+ * a heading, an optional intro and an optional row of facts, with room for
+ * something to look at on the right.
  *
  * Args:
  *   crumbs  Breadcrumb items after Home. See jd_crumbs().
@@ -10,6 +11,11 @@
  *   time    Optional array( ISO date, label ), printed first in the facts row as a <time>.
  *   updated Optional array( ISO date, label ) for the article modification date.
  *   meta    Optional list of short facts, printed as a dotted row.
+ *   extra   Optional ready HTML under the text.
+ *   aside   Optional ready HTML for the right half.
+ *
+ * extra and aside come from the theme's own templates, already escaped. See
+ * jd_part().
  *
  * @package JarralDigital
  */
@@ -25,12 +31,15 @@ $jd_hero = wp_parse_args(
 		'time'   => '',
 		'updated' => '',
 		'meta'   => array(),
+		'extra'  => '',
+		'aside'  => '',
 	)
 );
 ?>
 
 <header class="page-hero">
-	<div class="wrap">
+	<div class="wrap<?php echo $jd_hero['aside'] ? ' duo' : ''; ?>">
+		<?php echo $jd_hero['aside'] ? '<div class="duo-l">' : ''; ?>
 		<?php jd_crumbs( $jd_hero['crumbs'] ); ?>
 		<h1><?php echo esc_html( $jd_hero['title'] ); ?></h1>
 
@@ -51,5 +60,14 @@ $jd_hero = wp_parse_args(
 				<?php endforeach; ?>
 			</ul>
 		<?php endif; ?>
+
+		<?php
+		// phpcs:disable WordPress.Security.EscapeOutput -- escaped where it was made.
+		echo $jd_hero['extra'];
+		if ( $jd_hero['aside'] ) {
+			echo '</div><div class="duo-r">' . $jd_hero['aside'] . '</div>';
+		}
+		// phpcs:enable
+		?>
 	</div>
 </header>

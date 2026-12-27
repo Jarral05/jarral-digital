@@ -68,7 +68,8 @@ try {
 	$about = jd_schema_graph();
 	check( home_url( '/#person' ) === nodes_of_type( $about, 'AboutPage' )[0]['mainEntity']['@id'], 'About references founder' );
 	check( jd_profile_links() === nodes_of_type( $about, 'Person' )[0]['sameAs'], 'About uses supplied profile' );
-	check( jd_get_partner()['name'] === nodes_of_type( $about, 'ProfessionalService' )[0]['member']['name'], 'Business lists the partner as a member' );
+	check( jd_get_partner()['name'] === nodes_of_type( $about, 'Organization' )[0]['member']['name'], 'Business lists the partner as a member' );
+	check( empty( nodes_of_type( $about, 'ProfessionalService' ) ) && ! isset( $about['publisher']['address'] ), 'Business names no address' );
 	$crumbs = nodes_of_type( $about, 'BreadcrumbList' )[0]['itemListElement'];
 	check( array( 'Home', 'About' ) === array_column( $crumbs, 'name' ), 'About breadcrumb matches visible trail' );
 	check( '' === jd_service_analysis_content(), 'Ordinary page editor analysis is untouched' );
@@ -85,7 +86,7 @@ try {
 		'old-article' => array( '@type' => 'Article', '@id' => $url.'#oldarticle' ),
 	);
 	$merged = jd_schema_graph( $legacy );
-	check( 1 === count( nodes_of_type( $merged, 'ProfessionalService' ) ), 'Business duplicates merged' );
+	check( 1 === count( nodes_of_type( $merged, 'Organization' ) ), 'Business duplicates merged' );
 	check( isset($merged['publisher']['logo']), 'Configured logo retained' );
 	check( home_url('/#organization') === $merged['WebSite']['publisher']['@id'], 'Publisher references stay connected' );
 	check( 1 === count(nodes_of_type($merged,'FAQPage')) && 1 === count(nodes_of_type($merged,'Service')), 'No duplicate service or FAQ nodes' );

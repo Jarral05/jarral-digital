@@ -50,7 +50,6 @@ $jd_has_more = (int) wp_count_posts( 'jd_project' )->publish > $jd_projects->pos
 	<div class="wrap">
 		<div class="sec-head">
 			<div class="sec-title">
-				<p class="eyebrow">Work</p>
 				<h2>Recent projects</h2>
 			</div>
 			<p>A selection of recent builds for professional services firms.</p>

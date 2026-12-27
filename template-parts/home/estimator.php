@@ -15,7 +15,6 @@ defined( 'ABSPATH' ) || exit;
 	<div class="wrap">
 		<div class="sec-head">
 			<div class="sec-title">
-				<p class="eyebrow">Pricing</p>
 				<h2>What will it cost?</h2>
 			</div>
 			<p>Pick what you need and see a real range before you speak to anyone. Two taps, no email required.</p>

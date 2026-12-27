@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Hero proof figures, set large in the card beside the headline.
+ * Hero proof figures, under the small examples.
  *
  * @return array<int,array{k:string,v:string}>
  */
@@ -59,19 +59,6 @@ function jd_get_demos() {
 }
 
 /**
- * Hero working terms, set as one line under the buttons.
- *
- * @return array<int,string>
- */
-function jd_get_hero_terms() {
-	return array(
-		'Reply within 12 hours',
-		'You work with me directly',
-		'Calls optional',
-	);
-}
-
-/**
  * The three failure modes, each with the fix that answers it.
  *
  * @return array<int,array{h:string,p:string,fix:string}>
@@ -111,30 +98,13 @@ function jd_get_process() {
 }
 
 /**
- * What I build, six cards in a 3x2 grid. Describe capabilities only; do not
- * present example figures as client results until real case studies exist.
- *
- * @return array<int,array{big:string,p:string}>
- */
-function jd_get_results() {
-	return array(
-		array( 'big' => 'WordPress',   'p' => 'Custom themes and plugins written for your site, with no page builder. Fast to load and simple for your team to edit.' ),
-		array( 'big' => 'MERN apps',   'p' => 'Web applications built with MongoDB, Express, React and Node: client dashboards, booking systems and internal tools.' ),
-		array( 'big' => 'AI software', 'p' => 'Custom AI-powered software, such as assistants that answer from your own documents and tools that draft and sort your admin.' ),
-		array( 'big' => 'Automation',  'p' => 'AI automations that connect your forms, inbox, CRM and documents, so follow-ups and PDFs happen without copying data by hand.' ),
-		array( 'big' => 'Portals',     'p' => 'Client portals with secure logins, private documents and project dashboards, built around how your firm already works.' ),
-		array( 'big' => 'SEO',         'p' => 'Technical SEO built into every build: fast pages, clean markup, structured data and a sitemap ready for Google and Bing.' ),
-	);
-}
-
-/**
  * FAQs. Also feeds the FAQPage schema in inc/schema.php.
  *
  * @return array<int,array{q:string,a:string}>
  */
 function jd_get_faqs() {
 	return array(
-		array( 'q' => 'Where are you based?',                  'a' => 'Pakistan. I work with clients in the US, UK, Europe and the Gulf, with working hours that overlap all four.' ),
+		array( 'q' => 'Do our working hours overlap?',         'a' => 'Yes. I work with clients in the US, UK, Europe and the Gulf, and my working hours overlap all four.' ),
 		array( 'q' => 'How long does a project take?',         'a' => 'A standard site is two to three weeks. Applications and portals run four to eight, depending on scope.' ),
 		array( 'q' => 'What if I need changes after launch?',  'a' => 'Thirty days of fixes are included with every project. After that, a care plan covers ongoing changes.' ),
 		array( 'q' => 'How do we communicate?',                'a' => 'Email and a shared project board. I send recorded walkthroughs so you can watch progress whenever it suits you rather than working around time zones. If you would rather talk it through, I am happy to jump on a call.' ),
@@ -166,7 +136,7 @@ function jd_get_promises() {
  */
 function jd_get_about_facts() {
 	return array(
-		'Based in'      => 'Pakistan',
+		'Clients in'    => '14+ countries',
 		'Working hours' => 'Overlap US, UK, EU, Gulf',
 		'Written in'    => 'English',
 		'Reply time'    => 'Within 12 hours',
@@ -182,6 +152,12 @@ function jd_get_agency_offer() {
 	return array(
 		'lede'     => 'Extra development capacity for agencies. We build behind your brand, and your client deals only with you.',
 		'meta'     => array( 'Reply within 12 hours', 'Fixed quotes in writing', 'Start with one small job' ),
+		'example'  => array(
+			'cap'   => 'Your job, handed back',
+			'items' => array( 'Quote agreed in writing', 'Built behind your brand', 'Code handed over', 'Walkthrough recorded' ),
+			'note'  => 'Your client deals only with you',
+			'sub'   => 'We never contact them',
+		),
 		'heading'  => 'Work you can hand over',
 		'intro'    => 'For when your team is full, or a client asks for something you do not do in-house.',
 		'services' => array(
@@ -223,6 +199,35 @@ function jd_get_partner() {
 		'role' => 'Partner and developer',
 		'bio'  => 'Daoud is my brother and my partner at Jarral Digital. He works on coding and WordPress development, including Elementor builds, and we work on projects together.',
 	);
+}
+
+/**
+ * A template part as a string, for a template that takes it as an argument.
+ *
+ * @param string              $part Path without .php.
+ * @param array<string,mixed> $args Passed to the part.
+ * @return string
+ */
+function jd_part( $part, $args = array() ) {
+	ob_start();
+	get_template_part( $part, null, $args );
+	return (string) ob_get_clean();
+}
+
+/**
+ * The featured image for the right half of a project's or article's hero,
+ * or '' without one. First on the screen, so it is not loaded lazily.
+ *
+ * @param string $size Image size.
+ * @return string
+ */
+function jd_cover( $size ) {
+	$image = get_the_post_thumbnail(
+		null,
+		$size,
+		array( 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '(min-width: 1184px) 449px, (min-width: 960px) 40vw, calc(100vw - 40px)' )
+	);
+	return $image ? '<div class="cover">' . $image . '</div>' : '';
 }
 
 /**

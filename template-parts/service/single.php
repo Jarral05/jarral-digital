@@ -1,26 +1,29 @@
 <?php
 /**
  * One service page, e.g. /services/wordpress-development/, drawn from its
- * entry in jd_service_catalog(). Args: service.
+ * entry in jd_service_catalog(). Args: service, and analysis (true in the
+ * editor, where only the page's own words count, not the examples).
  *
  * @package JarralDigital
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$jd_s = $args['service'];
+$jd_s    = $args['service'];
+$jd_slug = array_search( $jd_s['name'], wp_list_pluck( jd_service_catalog(), 'name' ), true );
+$jd_live = empty( $args['analysis'] );
 
 get_template_part(
 	'template-parts/service/hero',
 	null,
 	array(
-		'eyebrow' => $jd_s['hero']['eyebrow'],
 		'title'   => $jd_s['hero']['title'],
 		'lede'    => $jd_s['hero']['lede'],
 		'price'   => 'From $' . number_format( $jd_s['from'] ),
 		'note'    => $jd_s['hero']['note'],
 		'time'    => $jd_s['hero']['time'],
 		'more'    => array( 'What is included', '#details' ),
+		'aside'   => $jd_live ? jd_part( 'template-parts/example-single', array( 'slug' => $jd_slug ) ) : '',
 	)
 );
 ?>
@@ -65,7 +68,7 @@ get_template_part(
 </section>
 
 <?php
-get_template_part( 'template-parts/service/steps', null, $jd_s['steps'] );
+get_template_part( 'template-parts/service/steps', null, $jd_s['steps'] + array( 'scene' => $jd_live ? jd_get_examples()[ $jd_slug ]['scene'] : '' ) );
 get_template_part( 'template-parts/service/faq', null, array( 'faqs' => $jd_s['faqs'] ) );
 get_template_part(
 	'template-parts/service/form',

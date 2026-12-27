@@ -5,7 +5,8 @@
  *
  * Args:
  *   doc    The result of jd_prepare_content().
- *   image  True to print the featured image above the content.
+ *   scene  True where the content holds the process scene, which takes the
+ *          list's place on a wide screen.
  *
  * @package JarralDigital
  */
@@ -20,14 +21,10 @@ $jd_toc = count( $jd_doc['toc'] ) >= 3 ? $jd_doc['toc'] : array();
 
 <section class="band">
 	<div class="wrap">
-		<?php if ( ! empty( $args['image'] ) && has_post_thumbnail() ) : ?>
-			<figure class="doc-figure"><?php the_post_thumbnail( 'large' ); ?></figure>
-		<?php endif; ?>
-
-		<div class="doc<?php echo $jd_toc ? ' has-toc' : ''; ?>">
+		<div class="doc<?php echo ( $jd_toc ? ' has-toc' : '' ) . ( empty( $args['scene'] ) ? '' : ' doc-mo' ); ?>">
 			<?php if ( $jd_toc ) : ?>
 				<nav class="toc" aria-label="<?php esc_attr_e( 'On this page', 'jarral-digital' ); ?>">
-					<p class="eyebrow"><?php esc_html_e( 'On this page', 'jarral-digital' ); ?></p>
+					<p class="toc-h"><?php esc_html_e( 'On this page', 'jarral-digital' ); ?></p>
 					<ol>
 						<?php foreach ( $jd_toc as $jd_id => $jd_text ) : ?>
 							<li><a href="#<?php echo esc_attr( $jd_id ); ?>"><?php echo esc_html( $jd_text ); ?></a></li>

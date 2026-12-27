@@ -27,7 +27,6 @@ get_header();
 		<div class="wrap">
 			<div class="sec-head">
 				<div class="sec-title">
-					<p class="eyebrow">Services</p>
 					<h2>Try one of these</h2>
 				</div>
 				<p>Or go to the <a href="<?php echo esc_url( home_url( '/' ) ); ?>">homepage</a>, <a href="<?php echo esc_url( home_url( '/about/' ) ); ?>">About</a>, <a href="<?php echo esc_url( home_url( '/process/' ) ); ?>">Process</a> or <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact</a>.</p>

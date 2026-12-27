@@ -25,7 +25,7 @@ while ( have_posts() ) :
 				'crumbs' => jd_page_trail(),
 				'title'  => get_the_title(),
 				'lede'   => has_excerpt() ? get_the_excerpt() : 'You will have a reply within twelve hours with scope, a price and a timeline. From me, not an assistant.',
-				'meta'   => jd_get_hero_terms(),
+				'extra'  => jd_part( 'template-parts/photo-line' ),
 			)
 		);
 		?>
@@ -33,7 +33,7 @@ while ( have_posts() ) :
 		<section class="band" id="contact">
 			<div class="wrap contact-cols">
 				<div class="contact-copy">
-					<p class="eyebrow">What happens next</p>
+					<h2>What happens next</h2>
 					<ul class="promise">
 						<?php foreach ( jd_get_promises() as $jd_promise ) : ?>
 							<li><strong><?php echo esc_html( $jd_promise['h'] ); ?></strong> <?php echo esc_html( $jd_promise['p'] ); ?></li>

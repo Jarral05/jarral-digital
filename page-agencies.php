@@ -26,6 +26,7 @@ while ( have_posts() ) :
 				'title'  => get_the_title(),
 				'lede'   => $jd_offer['lede'],
 				'meta'   => $jd_offer['meta'],
+				'aside'  => jd_part( 'template-parts/example-steps', $jd_offer['example'] ),
 			)
 		);
 		?>
@@ -34,7 +35,6 @@ while ( have_posts() ) :
 			<div class="wrap">
 				<div class="sec-head">
 					<div class="sec-title">
-						<p class="eyebrow">What we take on</p>
 						<h2><?php echo esc_html( $jd_offer['heading'] ); ?></h2>
 					</div>
 					<p><?php echo esc_html( $jd_offer['intro'] ); ?></p>
@@ -61,7 +61,7 @@ while ( have_posts() ) :
 		<section class="band band-tint" id="contact">
 			<div class="wrap contact-cols">
 				<div class="contact-copy">
-					<p class="eyebrow">How it works</p>
+					<h2>How it works</h2>
 					<ul class="promise">
 						<?php foreach ( $jd_offer['terms'] as $jd_term ) : ?>
 							<li><strong><?php echo esc_html( $jd_term['h'] ); ?></strong> <?php echo esc_html( $jd_term['p'] ); ?></li>

@@ -89,7 +89,7 @@ while ( have_posts() ) :
 				<div class="sitemap">
 					<?php foreach ( $jd_groups as $jd_label => $jd_links ) : ?>
 						<div class="sitemap-group">
-							<h2 class="eyebrow"><?php echo esc_html( $jd_label ); ?></h2>
+							<h2><?php echo esc_html( $jd_label ); ?></h2>
 							<ul>
 								<?php foreach ( $jd_links as $jd_link ) : ?>
 									<li><a href="<?php echo esc_url( $jd_link[1] ); ?>"><?php echo esc_html( $jd_link[0] ); ?></a></li>

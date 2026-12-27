@@ -49,6 +49,62 @@ function jd_assets() {
 add_action( 'wp_enqueue_scripts', 'jd_assets' );
 
 /**
+ * A theme file's address with its date, so a new release is never served
+ * from an old browser cache.
+ *
+ * @param string $path Path inside the theme, starting with a slash.
+ * @return string
+ */
+function jd_asset_url( $path ) {
+	return add_query_arg( 'ver', file_exists( JD_DIR . $path ) ? filemtime( JD_DIR . $path ) : JD_VERSION, JD_URI . $path );
+}
+
+/**
+ * The moving scene. Only registered here: template-parts/process-scene.php
+ * asks for it, so pages without the scene never load it. GSAP itself is
+ * fetched by scene.js when a visitor comes near.
+ */
+function jd_register_scene() {
+	wp_register_script(
+		'jd-scene',
+		jd_asset_url( '/assets/js/scene.js' ),
+		array(),
+		null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters -- the date is in the address already.
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
+	);
+	wp_add_inline_script(
+		'jd-scene',
+		'window.jdScene=' . wp_json_encode( array( jd_asset_url( '/assets/js/gsap/gsap.min.js' ), jd_asset_url( '/assets/js/gsap/ScrollTrigger.min.js' ) ) ) . ';',
+		'before'
+	);
+}
+add_action( 'wp_enqueue_scripts', 'jd_register_scene' );
+
+/**
+ * Movement that has to be ready before the first paint, so it is printed in
+ * the page: as a file of its own it made the first screen of a slow phone
+ * wait longer.
+ *
+ * head.js marks the page as "may move", unless the visitor asks for less
+ * motion. It also gives a clicked picture and the one on the next page the
+ * same name, and the browser then grows one into the other. window.jdLists
+ * are the pages with cards on them. Nothing is stored in the browser.
+ */
+function jd_motion_head() {
+	$lists = array( home_url( '/' ), home_url( '/services/' ), get_post_type_archive_link( 'jd_project' ), get_post_type_archive_link( 'post' ) );
+	$paths = array();
+	foreach ( array_filter( $lists ) as $list ) {
+		$paths[] = (string) wp_parse_url( $list, PHP_URL_PATH );
+	}
+	$script = file_get_contents( JD_DIR . '/assets/js/head.js' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	wp_print_inline_script_tag( 'window.jdLists=' . wp_json_encode( $paths ) . ';' . $script, array( 'id' => 'jd-head' ) );
+}
+add_action( 'wp_head', 'jd_motion_head', 2 );
+
+/**
  * Preload the two font files that appear above the fold.
  * Without this the headline renders in a fallback font and then jumps.
  */

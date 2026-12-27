@@ -29,16 +29,10 @@ while ( have_posts() ) :
 					'time'   => array( get_the_date( 'c' ), get_the_date() ),
 					'updated' => $jd_updated ? array( get_the_modified_date( 'c' ), get_the_modified_date() ) : '',
 					'meta'   => array( jd_reading_time() ),
+					'aside'  => jd_cover( 'large' ),
 				)
 			);
-			get_template_part(
-				'template-parts/doc',
-				null,
-				array(
-					'doc'   => jd_prepare_content( get_the_content() ),
-					'image' => true,
-				)
-			);
+			get_template_part( 'template-parts/doc', null, array( 'doc' => jd_prepare_content( get_the_content() ) ) );
 			get_template_part( 'template-parts/post-author' );
 			?>
 		</article>

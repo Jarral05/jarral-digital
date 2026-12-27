@@ -5,8 +5,8 @@
  * Each section is its own file in /template-parts/home/ so you can edit one
  * without scrolling past the other ten.
  *
- * .homepage scopes the homepage's own spacing and layouts. The service pages
- * reuse .band, .sec-head, .steps and .faq, and keep their own look.
+ * .homepage scopes this page's spacing and layouts. The service pages carry
+ * the same class, plus .svcp for what is theirs alone.
  *
  * @package JarralDigital
  */
@@ -21,14 +21,15 @@ get_header();
 	get_template_part( 'template-parts/home/hero' );
 	get_template_part( 'template-parts/home/demos' );
 	get_template_part( 'template-parts/home/problem' );
+	get_template_part( 'template-parts/home/process' );
 	get_template_part( 'template-parts/home/services' );
 	get_template_part( 'template-parts/home/estimator' );
 	get_template_part( 'template-parts/home/work' );
-	get_template_part( 'template-parts/home/results' );
-	get_template_part( 'template-parts/home/process' );
+	get_template_part( 'template-parts/home/start-small' );
 	get_template_part( 'template-parts/home/about' );
 	get_template_part( 'template-parts/home/faq' );
 	get_template_part( 'template-parts/home/contact' );
+	get_template_part( 'template-parts/price-bar', null, array( 'text' => 'Fixed price, in writing', 'href' => '#estimator', 'label' => 'See your price' ) );
 	?>
 </div>
 

@@ -22,7 +22,6 @@ $jd_demo_src = static function ( $name ) {
 	<div class="wrap">
 		<div class="sec-head">
 			<div class="sec-title">
-				<p class="eyebrow">Working demos</p>
 				<h2>See it working</h2>
 			</div>
 			<p>Three demos, each shown in about a minute. Every business and person in them is made up.</p>

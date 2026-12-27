@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage: hero, with the proof card beside it.
+ * Homepage: hero, with six small examples and the three figures beside it.
  *
  * @package JarralDigital
  */
@@ -15,24 +15,23 @@ defined( 'ABSPATH' ) || exit;
 			<p class="lede">Custom WordPress, headless builds, client portals and AI automation for professional services firms across the US, UK, Europe and the Gulf.</p>
 
 			<div class="hero-actions">
-				<a href="#estimator" class="btn btn-invert">Estimate your project</a>
+				<a href="#estimator" class="btn btn-invert hx-cta">See your price in 2 taps</a>
 				<a href="#work" class="btn btn-ghost-light">See the work</a>
 			</div>
 
-			<ul class="hero-terms">
-				<?php foreach ( jd_get_hero_terms() as $term ) : ?>
-					<li><?php echo esc_html( $term ); ?></li>
-				<?php endforeach; ?>
-			</ul>
+			<?php get_template_part( 'template-parts/photo-line' ); ?>
 		</div>
 
-		<dl class="hero-stats">
-			<?php foreach ( jd_get_hero_stats() as $stat ) : ?>
-				<div class="hero-stat">
-					<dt><?php echo esc_html( $stat['k'] ); ?></dt>
-					<dd><?php echo esc_html( $stat['v'] ); ?></dd>
-				</div>
-			<?php endforeach; ?>
-		</dl>
+		<div class="hx">
+			<?php get_template_part( 'template-parts/example-row' ); ?>
+			<dl class="hero-stats">
+				<?php foreach ( jd_get_hero_stats() as $stat ) : ?>
+					<div class="hero-stat">
+						<dt><?php echo esc_html( $stat['k'] ); ?></dt>
+						<dd><?php echo esc_html( $stat['v'] ); ?></dd>
+					</div>
+				<?php endforeach; ?>
+			</dl>
+		</div>
 	</div>
 </header>

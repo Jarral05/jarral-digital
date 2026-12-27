@@ -49,7 +49,6 @@ function jd_service_catalog() {
 			'per'      => '',
 			'est'      => 'wp',
 			'hero'     => array(
-				'eyebrow' => 'WordPress',
 				'title'   => 'WordPress development',
 				'lede'    => 'Custom themes, plugins and builds. Not a template with your logo dropped on it. You get a fast site your team can edit without calling a developer.',
 				'note'    => 'written quote up front',
@@ -111,7 +110,6 @@ function jd_service_catalog() {
 			'per'      => '',
 			'est'      => 'app',
 			'hero'     => array(
-				'eyebrow' => 'Web applications',
 				'title'   => 'Headless WordPress and web apps',
 				'lede'    => 'React and Node front ends on a WordPress or custom back end, for teams who have outgrown a standard site.',
 				'note'    => 'written quote up front',
@@ -173,7 +171,6 @@ function jd_service_catalog() {
 			'per'      => '',
 			'est'      => 'forms',
 			'hero'     => array(
-				'eyebrow' => 'Automation',
 				'title'   => 'Forms, PDFs and document automation',
 				'lede'    => 'Multi-step forms that generate contracts, quotes and certificates automatically.',
 				'note'    => 'written quote up front',
@@ -234,7 +231,6 @@ function jd_service_catalog() {
 			'per'      => '',
 			'est'      => 'portal',
 			'hero'     => array(
-				'eyebrow' => 'Portals',
 				'title'   => 'Membership sites and client portals',
 				'lede'    => 'Logins, gated content, member dashboards and role-based access.',
 				'note'    => 'written quote up front',
@@ -296,7 +292,6 @@ function jd_service_catalog() {
 			'per'      => '',
 			'est'      => 'ai',
 			'hero'     => array(
-				'eyebrow' => 'AI',
 				'title'   => 'AI agents and automation',
 				'lede'    => 'Custom GPTs, support agents trained on your documents, and workflows that remove repetitive admin.',
 				'note'    => 'written quote up front',
@@ -357,7 +352,6 @@ function jd_service_catalog() {
 			'per'      => '/mo',
 			'est'      => '',
 			'hero'     => array(
-				'eyebrow' => 'Care plans',
 				'title'   => 'Website care plans',
 				'lede'    => 'Updates, backups, security monitoring, speed and technical SEO. Ongoing, so nothing breaks quietly.',
 				'note'    => 'per month',
@@ -474,7 +468,6 @@ function jd_services_overview() {
 
 	return array(
 		'hero'     => array(
-			'eyebrow' => 'Services',
 			'title'   => 'What I build',
 			'lede'    => 'Six things I do properly, rather than everything done adequately. You work with me directly on all of them.',
 			'price'   => count( $catalog ) . ' services',

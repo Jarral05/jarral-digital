@@ -1,9 +1,10 @@
 /**
  * Jarral Digital - front-end behaviour.
  *
- * The mobile drawer, the estimator, the demo films, the work filter, and switching on
- * smooth scrolling once the page has loaded.
- * No framework, no dependencies, no build step. Roughly 3KB.
+ * The mobile drawer, the estimator, the row of examples, the phone price bar,
+ * the demo films, the work filter, and switching on smooth scrolling once the
+ * page has loaded. The moving scene is in scene.js.
+ * No framework, no dependencies, no build step.
  */
 (function () {
 	'use strict';
@@ -210,6 +211,98 @@
 					(labels.length ? '&est_extras=' + encodeURIComponent(labels.join(', ')) : '');
 			}
 		};
+	}
+
+	/* ------------------------------------------------------------------
+	   Row of examples (template-parts/example-row.php)
+
+	   Moves on every 7 seconds. It waits while the pointer or the keyboard is
+	   on it or it is off screen, and stops for good once someone picks or
+	   swipes. For visitors who ask for less motion it starts stopped.
+	   ------------------------------------------------------------------ */
+	var row = document.getElementById('cr');
+
+	if (row && 'IntersectionObserver' in window) {
+		var STAY = 7000;
+		var track = document.getElementById('crT');
+		var slides = [].slice.call(track.children);
+		var tabs = [].slice.call(document.getElementById('crB').children);
+		var pauseBtn = document.getElementById('crP');
+		var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var current = -1;
+		var stopped = still;
+		var inView = true;
+		var hovered = false;
+		var left = STAY;
+		var lastTick = 0;
+		var settle;
+
+		var mark = function (i) {
+			if (i === current) { return; }
+			current = i;
+			left = STAY;
+			slides.forEach(function (s, k) {
+				s.classList.toggle('on', k === i);
+				s.inert = k !== i;
+			});
+			tabs.forEach(function (t, k) { t.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+		};
+		var goTo = function (i) {
+			track.scrollTo({ left: i * track.clientWidth, behavior: still ? 'auto' : 'smooth' });
+			mark(i);
+		};
+		var showState = function () {
+			row.classList.toggle('off', stopped);
+			row.classList.toggle('play', !stopped);
+			pauseBtn.setAttribute('aria-label', stopped ? 'Play the examples' : 'Pause the examples');
+		};
+		var stop = function () { stopped = true; showState(); };
+
+		tabs.forEach(function (t, i) {
+			t.addEventListener('click', function () { stop(); goTo(i); });
+		});
+		pauseBtn.addEventListener('click', function () { stopped = !stopped; left = STAY; showState(); });
+		track.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { stop(); } });
+		track.addEventListener('scroll', function () {
+			clearTimeout(settle);
+			settle = setTimeout(function () { mark(Math.round(track.scrollLeft / track.clientWidth)); }, 120);
+		});
+		window.addEventListener('resize', function () { track.scrollTo({ left: current * track.clientWidth }); });
+		row.addEventListener('mouseenter', function () { hovered = true; });
+		row.addEventListener('mouseleave', function () { hovered = false; });
+		new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }, { threshold: 0.4 }).observe(row);
+
+		setInterval(function () {
+			var now = performance.now();
+			var passed = Math.min(now - lastTick, 400);
+			lastTick = now;
+			var hold = hovered || !inView || document.hidden || track.contains(document.activeElement);
+			row.classList.toggle('hold', hold);
+			if (stopped || hold) { return; }
+			left -= passed;
+			if (left <= 0) { goTo((current + 1) % slides.length); }
+		}, 200);
+
+		row.classList.add('js');
+		mark(0);
+		showState();
+	}
+
+	/* ------------------------------------------------------------------
+	   Price bar on phones: out of the way while a hero, the price box, the
+	   form or the footer is on screen.
+	   ------------------------------------------------------------------ */
+	var bar = document.getElementById('sx');
+
+	if (bar && 'IntersectionObserver' in window) {
+		var onScreen = new Set();
+		var watch = new IntersectionObserver(function (entries) {
+			entries.forEach(function (e) {
+				if (e.isIntersecting) { onScreen.add(e.target); } else { onScreen.delete(e.target); }
+			});
+			bar.classList.toggle('on', onScreen.size === 0);
+		});
+		[].forEach.call(document.querySelectorAll('.hero,.svc-hero,#estimator,#contact,.foot'), function (el) { watch.observe(el); });
 	}
 
 	/* ------------------------------------------------------------------

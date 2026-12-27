@@ -156,15 +156,16 @@ function jd_schema_graph( $data = array() ) {
 		unset( $data['ProfilePage'] );
 	}
 	$business = array_merge( $business, array(
-		'@type' => 'ProfessionalService', '@id' => $business_id,
+		// Not ProfessionalService: that is a kind of LocalBusiness, which needs a
+		// street address. We work online and name no address.
+		'@type' => 'Organization', '@id' => $business_id,
 		'name' => get_bloginfo( 'name' ), 'url' => home_url( '/' ),
 		'description' => get_bloginfo( 'description' ),
 		'founder' => array( '@id' => $person['@id'] ), 'areaServed' => jd_schema_markets(),
 		'member' => array( '@type' => 'Person', 'name' => jd_get_partner()['name'], 'jobTitle' => jd_get_partner()['role'], 'url' => home_url( '/about/' ) ),
 	) );
-	if ( empty( $business['address'] ) ) {
-		$business['address'] = array( '@type' => 'PostalAddress', 'addressCountry' => 'PK' );
-	}
+	// Only a LocalBusiness may carry these two.
+	unset( $business['priceRange'], $business['openingHours'] );
 	// Keep only public business profiles; the founder's supplied LinkedIn is on Person.
 	if ( isset( $business['sameAs'] ) ) {
 		$business['sameAs'] = array_values( array_filter( (array) $business['sameAs'], static function ( $link ) {

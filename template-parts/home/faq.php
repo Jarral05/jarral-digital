@@ -14,7 +14,6 @@ defined( 'ABSPATH' ) || exit;
 <section class="band" id="faq">
 	<div class="wrap faq-cols">
 		<div class="faq-intro">
-			<p class="eyebrow">FAQ</p>
 			<h2>Questions</h2>
 			<p>Something not covered here? Ask in the <a href="#contact">form below</a> or email <a href="mailto:<?php echo esc_attr( jd_contact_email() ); ?>"><?php echo esc_html( jd_contact_email() ); ?></a>. You will have a reply within twelve hours.</p>
 		</div>

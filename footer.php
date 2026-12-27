@@ -116,7 +116,7 @@ $jd_sitemap = jd_published_page( 'sitemap' );
 
 		<div class="foot-base">
 			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. All rights reserved.</p>
-			<p>Based in Pakistan. Working across US, UK, European and Gulf time zones.</p>
+			<p>Working across US, UK, European and Gulf time zones.</p>
 		</div>
 	</div>
 </footer>

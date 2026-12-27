@@ -3,6 +3,31 @@
 All notable changes to this project.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## [1.10.0] - 2026-12-27
+
+### Added
+- Small moving examples of all six services (made-up names): a row on the
+  homepage and the Services page, and one on each service page and the page
+  for agencies. The row can be paused.
+- "How a project runs" is now a scene that plays as the visitor scrolls, on the
+  homepage, the service pages and the Process page. It uses GSAP 3.15.1, which
+  ships with the theme and loads only when the scene is near.
+- Homepage: a "start small" section. On phones, a bar on the homepage and the
+  service pages keeps the price button in reach.
+- Project and article pictures grow into the next page in browsers that support it.
+- Visitors who ask their device for less motion get still pages, and the pages
+  stay readable without JavaScript.
+
+### Changed
+- New look on every page: amber accent, pictures and facts beside the page title,
+  service tiles. "How a project runs" sits higher on the homepage.
+- Footer, FAQ and About facts now give working hours and clients' countries.
+- Schema: the business is an `Organization`, without an address, price range or
+  opening hours.
+
+### Removed
+- Homepage results section, the small labels above headings, and styles nothing used.
+
 ## [1.9.0] - 2026-12-27
 
 ### Added
