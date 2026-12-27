@@ -16,7 +16,7 @@ async function open(b, w, h, touch = false) {
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: touch ? 2 : 1, isMobile: touch, hasTouch: touch, locale: 'en-US', acceptDownloads: true });
   const p = await c.newPage(); p.setDefaultTimeout(process.env.SITE ? 40000 : 8000); p.on('pageerror', e => errors.push(e.message));
   p.on('request', r => { const u = r.url(); if (r.method() !== 'GET') posts.push(u); if (!u.startsWith(B) && !/^(blob|data):/.test(u)) outside.add(u); });
-  await p.goto(PAGE); await p.evaluate(() => document.fonts.ready); return p;
+  const first = await p.goto(PAGE); if (first.status() === 403) throw new Error('the hosting shows robots a check page first. Test the bare file or the test site instead; people do not see it'); await p.evaluate(() => document.fonts.ready); return p;
 }
 const step = p => p.locator('#where').innerText(), next = p => p.click('#next'), errs = p => p.locator('.err:visible').allInnerTexts();
 const wide = p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -32,6 +32,9 @@ const file = (name, mimeType, buffer) => ({ name, mimeType, buffer });
 
 (async () => {
   await new Promise(ok => srv.listen(PORT, '127.0.0.1', ok)); const b = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch());
+  // A tab that dies is not a wrong answer of the form: say why, so nobody has to guess (oom = this computer is out of memory).
+  const watch = await b.newBrowserCDPSession(); await watch.send('Target.setDiscoverTargets', { discover: true });
+  watch.on('Target.targetCrashed', e => console.log(`TAB CRASHED: ${e.status}, code ${e.errorCode}, free memory ${Math.round(require('os').freemem() / 1e6)} MB`));
   const saved = [], parts = {
     /* 1. Wrong and empty answers, desktop */
     'wrong answers': async () => {
