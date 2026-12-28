@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage: three short films of working demos, from jd_get_demos().
+ * Homepage: four short films of working demos, from jd_get_demos().
  *
  * The browser's own controls are in the HTML, so a film plays without
  * JavaScript. main.js swaps them for one clear button until it is pressed.
@@ -24,7 +24,7 @@ $jd_demo_src = static function ( $name ) {
 			<div class="sec-title">
 				<h2>See it working</h2>
 			</div>
-			<p>Three demos, each shown in about a minute. Every business and person in them is made up.</p>
+			<p>Four demos, each shown in about a minute. Every business and person in them is made up.</p>
 		</div>
 
 		<div class="demos">
@@ -47,7 +47,7 @@ $jd_demo_src = static function ( $name ) {
 								<a class="btn btn-solid" href="<?php echo esc_url( $d['live'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( 'Try it live: ' . $d['h'] ); ?>">Try it live<span aria-hidden="true"> &#8599;</span></a>
 								<a class="demo-more" href="<?php echo esc_url( home_url( $d['story'] ) ); ?>" aria-label="<?php echo esc_attr( 'How it was built: ' . $d['h'] ); ?>">How it was built</a>
 							<?php else : ?>
-								<a class="btn btn-solid" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Ask about booking</a>
+								<a class="btn btn-solid" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php echo esc_html( $d['ask'] ); ?></a>
 							<?php endif; ?>
 						</div>
 					</div>

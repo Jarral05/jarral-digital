@@ -25,9 +25,10 @@ function jd_get_hero_stats() {
 
 /**
  * Homepage demos. 'file' is the name of the film, picture and captions in
- * assets/demos/. A demo with no 'live' address gets a contact button instead.
+ * assets/demos/. A demo with no 'live' address gets a contact button instead,
+ * with the words in 'ask'.
  *
- * @return array<int,array{file:string,for:string,h:string,p:string,live:string,story:string}>
+ * @return array<int,array{file:string,for:string,h:string,p:string,live:string,story:string,ask?:string}>
  */
 function jd_get_demos() {
 	return array(
@@ -46,6 +47,7 @@ function jd_get_demos() {
 			'p'     => 'Customers pick a service, a day and a free time. The owner sees the whole day on one page.',
 			'live'  => '',
 			'story' => '',
+			'ask'   => 'Ask about booking',
 		),
 		array(
 			'file'  => 'client-portal',
@@ -54,6 +56,15 @@ function jd_get_demos() {
 			'p'     => 'Each client signs in and sees only their own projects, documents and invoices.',
 			'live'  => 'https://portal-demo.jarraldigital.com/',
 			'story' => '/work/client-portal-demo/',
+		),
+		array(
+			'file'  => 'photo-quote-form',
+			'for'   => 'For cleaning and repair firms',
+			'h'     => 'Photo quote form',
+			'p'     => 'Customers send a photo of each room. The office gives a price, and the customer says yes online.',
+			'live'  => '',
+			'story' => '',
+			'ask'   => 'Ask about photo quotes',
 		),
 	);
 }

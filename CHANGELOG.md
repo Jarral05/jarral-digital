@@ -3,6 +3,19 @@
 All notable changes to this project.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## [1.10.4] - 2026-12-28
+
+### Added
+- Homepage, "See it working": a fourth film, the photo quote form, with captions.
+
+### Changed
+- Homepage: the other three films have new voice recordings and quiet music, and
+  captions that follow the new voice.
+- Homepage: the films stand two by two on wide screens, so each one is larger.
+
+### Fixed
+- The client portal film no longer turns black for a moment at 0:42.
+
 ## [1.10.3] - 2026-12-27
 
 ### Added
