@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="wrap faq-cols">
 		<div class="faq-intro">
 			<h2>Questions</h2>
-			<p>Something not covered here? Ask in the <a href="#contact">form below</a> or email <a href="mailto:<?php echo esc_attr( jd_contact_email() ); ?>"><?php echo esc_html( jd_contact_email() ); ?></a>. You will have a reply within twelve hours.</p>
+			<p>Something not covered here? Ask in the <a href="#contact">form below</a> or email <?php echo jd_email_link(); // phpcs:ignore WordPress.Security.EscapeOutput -- every character is a number code. ?>. You will have a reply within twelve hours.</p>
 		</div>
 
 		<div class="faq">

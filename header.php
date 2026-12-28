@@ -82,7 +82,7 @@ defined( 'ABSPATH' ) || exit;
 
 		<p class="drawer-meta">
 			<?php esc_html_e( 'Replies within 12 hours', 'jarral-digital' ); ?><br>
-			<a href="mailto:<?php echo esc_attr( jd_contact_email() ); ?>"><?php echo esc_html( jd_contact_email() ); ?></a>
+			<?php echo jd_email_link(); // phpcs:ignore WordPress.Security.EscapeOutput -- every character is a number code. ?>
 		</p>
 	</div>
 </nav>

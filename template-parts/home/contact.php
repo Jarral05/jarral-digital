@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
 				</ul>
 
 				<p class="contact-meta">
-					Prefer email? <a href="mailto:<?php echo esc_attr( jd_contact_email() ); ?>"><?php echo esc_html( jd_contact_email() ); ?></a><br>
+					Prefer email? <?php echo jd_email_link(); // phpcs:ignore WordPress.Security.EscapeOutput -- every character is a number code. ?><br>
 					Working across US, UK, European and Gulf time zones.
 				</p>
 			</div>

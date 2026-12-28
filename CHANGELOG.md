@@ -3,6 +3,13 @@
 All notable changes to this project.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## [1.10.5] - 2026-12-29
+
+### Changed
+- The contact address is written in number codes in the page code (header, footer,
+  contact sections, questions, policy pages), so simple robots that collect
+  addresses don't find it. Visitors see and click the same link as before.
+
 ## [1.10.4] - 2026-12-28
 
 ### Added

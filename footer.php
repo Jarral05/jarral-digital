@@ -32,7 +32,7 @@ $jd_sitemap = jd_published_page( 'sitemap' );
 				</a>
 				<p>A two-person studio building websites, client portals and automation for professional services firms across the US, UK, Europe and the Gulf. You work with me directly, from the first message to launch.</p>
 				<p class="foot-contact">
-					<a href="mailto:<?php echo esc_attr( jd_contact_email() ); ?>"><?php echo esc_html( jd_contact_email() ); ?></a>
+					<?php echo jd_email_link(); // phpcs:ignore WordPress.Security.EscapeOutput -- every character is a number code. ?>
 					<span>Replies within 12 hours</span>
 				</p>
 			</div>

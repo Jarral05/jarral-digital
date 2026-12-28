@@ -521,3 +521,55 @@ function jd_contact_email() {
 
 	return (string) get_option( 'admin_email' );
 }
+
+/**
+ * Write a text as HTML number codes: "a" becomes "&#97;".
+ *
+ * A browser shows and clicks it like normal text. Simple robots that search
+ * the page code for name@site.com find nothing. Always the same result for the
+ * same text, so cached pages don't change.
+ *
+ * @param string $text Plain ASCII text, such as an email address.
+ * @return string Safe in HTML text and in attributes.
+ */
+function jd_encode_text( $text ) {
+	return preg_replace_callback(
+		'/[\x00-\x7F]/',
+		static function ( $m ) {
+			return '&#' . ord( $m[0] ) . ';';
+		},
+		(string) $text
+	);
+}
+
+/**
+ * The contact address as a link, written in number codes.
+ *
+ * @return string
+ */
+function jd_email_link() {
+	$mail = jd_contact_email();
+	return '<a href="' . jd_encode_text( 'mailto:' . $mail ) . '">' . jd_encode_text( $mail ) . '</a>';
+}
+
+/**
+ * Do the same where the address is typed into a page, such as the policies.
+ * The saved text stays as it is.
+ *
+ * @param string $html Post content.
+ * @return string
+ */
+function jd_encode_email_in_content( $html ) {
+	$mail = jd_contact_email();
+	if ( '' === $mail || false === stripos( (string) $html, $mail ) ) {
+		return $html;
+	}
+	return preg_replace_callback(
+		'/(?:mailto:)?' . preg_quote( $mail, '/' ) . '/i',
+		static function ( $m ) {
+			return jd_encode_text( $m[0] );
+		},
+		$html
+	);
+}
+add_filter( 'the_content', 'jd_encode_email_in_content', 99 );
