@@ -32,7 +32,7 @@ get_template_part(
 	<div class="wrap">
 		<div class="cols">
 			<div class="prose">
-				<h2>What this covers</h2>
+				<h2><?php echo esc_html( $jd_s['covers_h'] ); ?></h2>
 				<p><?php echo esc_html( $jd_s['covers'] ); ?></p>
 				<ul>
 					<?php foreach ( $jd_s['includes'] as $jd_item ) : ?>
@@ -43,6 +43,14 @@ get_template_part(
 				<p><?php echo esc_html( $jd_s['for'] ); ?></p>
 				<h2>Not the right fit if</h2>
 				<p><?php echo esc_html( $jd_s['not_for'] ); ?></p>
+				<?php if ( ! empty( $jd_s['see'] ) ) : ?>
+					<h2>See an example</h2>
+					<ul>
+						<?php foreach ( $jd_s['see'] as $jd_path => $jd_text ) : ?>
+							<li><a href="<?php echo esc_url( home_url( $jd_path ) ); ?>"><?php echo esc_html( $jd_text ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
 			</div>
 			<?php get_template_part( 'template-parts/service/factcard', null, array( 'facts' => array( 'Price' => jd_service_price( $jd_s ) ) + $jd_s['facts'] ) ); ?>
 		</div>

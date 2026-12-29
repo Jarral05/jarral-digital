@@ -13,8 +13,11 @@
  *   from, per         Starting price, and '/mo' for a monthly service.
  *   est               Its key in the homepage estimator (assets/js/main.js), or ''.
  *   hero              Eyebrow, heading, intro, price note and timeline line.
- *   covers, includes  The details section: what it covers, and the list of
- *   for, not_for      what is included; who it is for, and who it is not for.
+ *   covers_h, covers  The details section: a question buyers search for, and its
+ *                     short answer (people, Google and AI tools read it first).
+ *   see               Links to proof, address => text. Leave out if there is none.
+ *   includes          The list of what is included.
+ *   for, not_for      Who it is for, and who it is not for.
  *   facts             The "At a glance" card, after the price.
  *   gets              "What you get": an intro and six cards (icon in
  *                     assets/icons/, heading, text).
@@ -49,12 +52,17 @@ function jd_service_catalog() {
 			'per'      => '',
 			'est'      => 'wp',
 			'hero'     => array(
-				'title'   => 'WordPress development',
+				'title'   => 'Custom WordPress development',
 				'lede'    => 'Custom themes, plugins and builds. Not a template with your logo dropped on it. You get a fast site your team can edit without calling a developer.',
 				'note'    => 'written quote up front',
 				'time'    => 'Typical timeline: 2–3 weeks',
 			),
-			'covers'   => 'A WordPress site designed around your content and the way your firm works, with nothing installed that you do not need.',
+			'covers_h' => 'What does custom WordPress development include?',
+			'covers'   => 'Custom WordPress development means a site designed around your content and the way your firm works, with nothing installed that you do not need.',
+			'see'      => array(
+				'/work/figma-to-wordpress-creative-agency-website/' => 'Figma to WordPress: website for a creative agency',
+				'/work/website-workplace-trainer/' => 'New website for a workplace trainer',
+			),
 			'includes' => array(
 				'A custom theme, hand-built rather than a page builder template',
 				'Custom plugins where an off-the-shelf one does not fit',
@@ -86,9 +94,10 @@ function jd_service_catalog() {
 				'p' => 'The same four steps every time, so you always know what happens next.',
 			),
 			'faqs'     => array(
+				array( 'q' => 'How much does custom WordPress development cost?', 'a' => 'From $450. You get the exact price in writing before any work starts, and the number you accept is the number you pay.' ),
 				array( 'q' => 'How long does a WordPress site take?', 'a' => 'A standard site is two to three weeks from an agreed scope. Larger builds are split into milestones.' ),
 				array( 'q' => 'Can I edit the site myself?', 'a' => 'Yes. Pages are built for the WordPress block editor, so you can change text and images without touching code.' ),
-				array( 'q' => 'Do you use page builders?', 'a' => 'Not on custom builds. The theme is hand-built, which keeps pages fast and leaves fewer plugins to update. Some earlier projects, such as Atlanto and CKTC, used Elementor.' ),
+				array( 'q' => 'Do you use page builders?', 'a' => 'Not on custom builds. The theme is hand-built, which keeps pages fast and leaves fewer plugins to update. Some earlier projects used Elementor.' ),
 				array( 'q' => 'What if I need changes after launch?', 'a' => 'Thirty days of fixes are included with every project. After that, a care plan covers ongoing changes.' ),
 			),
 			'form'     => array(
@@ -115,7 +124,12 @@ function jd_service_catalog() {
 				'note'    => 'written quote up front',
 				'time'    => 'Typical timeline: 4–8 weeks',
 			),
-			'covers'   => 'Software for work a normal website cannot do: logged-in tools, live data, and front ends that have to stay fast as they grow.',
+			'covers_h' => 'What is headless WordPress, and what is a web app?',
+			'covers'   => 'With headless WordPress, your team writes in WordPress and a separate React front end shows the pages. A web app does work a normal website cannot: logged-in tools, live data and dashboards.',
+			'see'      => array(
+				'/work/client-portal-demo/' => 'Client portal demo you can try',
+				'/work/ai-front-desk-demo/' => 'AI front desk demo you can try',
+			),
 			'includes' => array(
 				'A React front end on WordPress or a custom back end',
 				'Node APIs and integrations with the tools you already use',
@@ -147,6 +161,7 @@ function jd_service_catalog() {
 				'p' => 'The same four steps every time, so you always know what happens next.',
 			),
 			'faqs'     => array(
+				array( 'q' => 'How much does a web app cost?', 'a' => 'From $900, split into milestones. You get the exact price in writing before any work starts, and the number you accept is the number you pay.' ),
 				array( 'q' => 'What does headless mean?', 'a' => 'WordPress manages the content and a separate React front end displays it. You keep the familiar editor, and visitors get a faster site.' ),
 				array( 'q' => 'Do I actually need a web app?', 'a' => 'Often not. If a standard WordPress site does the job, the written scope will say so.' ),
 				array( 'q' => 'How long does a web app take?', 'a' => 'Applications run four to eight weeks, depending on scope. Larger projects are split into milestones.' ),
@@ -176,7 +191,12 @@ function jd_service_catalog() {
 				'note'    => 'written quote up front',
 				'time'    => 'Timeline agreed in your written scope',
 			),
-			'covers'   => 'The forms and documents your team fills in by hand, turned into something that runs on its own.',
+			'covers_h' => 'What is document automation?',
+			'covers'   => 'Document automation turns the answers from an online form into a finished document, such as a contract, quote or certificate, and emails it to the right people. Nobody types the details twice.',
+			'see'      => array(
+				'/work/photo-quote-form-cleaning-company/' => 'Photo quote form for a cleaning company',
+				'/work/eu-customs-forms-online-signature-pdf/' => 'EU customs forms with online signature and PDF',
+			),
 			'includes' => array(
 				'Multi-step forms with questions that adapt to earlier answers',
 				'PDFs generated from the answers, in your branding',
@@ -207,6 +227,7 @@ function jd_service_catalog() {
 				'p' => 'The same four steps every time, so you always know what happens next.',
 			),
 			'faqs'     => array(
+				array( 'q' => 'How much does document automation cost?', 'a' => 'From $180. You get the exact price in writing before any work starts, and the number you accept is the number you pay.' ),
 				array( 'q' => 'Can the PDFs use my branding?', 'a' => 'Yes. Your logo, colours and wording go into the template, so every document looks like it came from you.' ),
 				array( 'q' => 'How long does it take?', 'a' => 'It depends on how many forms and documents are involved. You get the timeline in writing with the scope, before any work starts.' ),
 				array( 'q' => 'How do payments work?', 'a' => 'Fifty percent to begin, fifty on completion. Larger projects split into milestones. You get a written agreement before you pay anything, and an invoice for every payment.' ),
@@ -236,7 +257,12 @@ function jd_service_catalog() {
 				'note'    => 'written quote up front',
 				'time'    => 'Typical timeline: 4–8 weeks',
 			),
-			'covers'   => 'A private area of your site where clients or members log in and find exactly what is theirs.',
+			'covers_h' => 'What is a client portal?',
+			'covers'   => 'A client portal is a private area of your website where each client or member logs in and finds exactly what is theirs: files, courses and updates.',
+			'see'      => array(
+				'/work/client-portal-demo/' => 'Client portal demo you can try',
+				'/build-client-portal-with-ai/' => 'Can you build your client portal with AI?',
+			),
 			'includes' => array(
 				'Secure logins and password resets',
 				'Pages and files visible only to the right people',
@@ -268,6 +294,7 @@ function jd_service_catalog() {
 				'p' => 'The same four steps every time, so you always know what happens next.',
 			),
 			'faqs'     => array(
+				array( 'q' => 'How much does a client portal cost?', 'a' => 'From $300. You get the exact price in writing before any work starts, and the number you accept is the number you pay.' ),
 				array( 'q' => 'Can I control who sees what?', 'a' => 'Yes. Each role sees only its own pages and files, and you change access from the WordPress dashboard.' ),
 				array( 'q' => 'Can my team manage members?', 'a' => 'Yes. Adding, removing and changing members happens in the WordPress dashboard, with no developer needed.' ),
 				array( 'q' => 'How long does a portal take?', 'a' => 'Portals run four to eight weeks, depending on scope. Larger projects are split into milestones.' ),
@@ -297,7 +324,12 @@ function jd_service_catalog() {
 				'note'    => 'written quote up front',
 				'time'    => 'Timeline agreed in your written scope',
 			),
-			'covers'   => 'Practical AI that takes repetitive work off your team, built around your own documents and tools.',
+			'covers_h' => 'What is an AI agent?',
+			'covers'   => 'An AI agent is an assistant that answers questions from your own documents, or moves information between your tools, within limits you agree first.',
+			'see'      => array(
+				'/work/ai-front-desk-demo/' => 'AI front desk demo you can try',
+				'/ai-receptionist-for-clinics/' => 'Is an AI receptionist safe for a clinic?',
+			),
 			'includes' => array(
 				'Support agents that answer from your own documents',
 				'Custom GPTs for internal tasks',
@@ -328,6 +360,7 @@ function jd_service_catalog() {
 				'p' => 'The same four steps every time, so you always know what happens next.',
 			),
 			'faqs'     => array(
+				array( 'q' => 'How much does an AI agent cost?', 'a' => 'From $600 to build. You get the exact price in writing before any work starts, and the number you accept is the number you pay. The AI service itself charges by usage, separately.' ),
 				array( 'q' => 'Will it make things up?', 'a' => 'Answers are limited to your own documents, and it is tested against your real questions before it goes live.' ),
 				array( 'q' => 'What does it cost to run?', 'a' => 'AI services charge by usage, separately from the build. You get an estimate of the monthly running cost with the scope.' ),
 				array( 'q' => 'How long does it take?', 'a' => 'It depends on the documents and tools involved. You get the timeline in writing with the scope, before any work starts.' ),
@@ -352,12 +385,13 @@ function jd_service_catalog() {
 			'per'      => '/mo',
 			'est'      => '',
 			'hero'     => array(
-				'title'   => 'Website care plans',
+				'title'   => 'WordPress care plans',
 				'lede'    => 'Updates, backups, security monitoring, speed and technical SEO. Ongoing, so nothing breaks quietly.',
 				'note'    => 'per month',
 				'time'    => 'Ongoing care for your live site',
 			),
-			'covers'   => 'Someone looking after your site every month, so problems are caught before your clients notice them.',
+			'covers_h' => 'What does a WordPress care plan include?',
+			'covers'   => 'A WordPress care plan means someone looks after your site every month, so problems are caught before your clients notice them.',
 			'includes' => array(
 				'WordPress, theme and plugin updates',
 				'Regular backups you can restore from',
@@ -394,6 +428,7 @@ function jd_service_catalog() {
 				),
 			),
 			'faqs'     => array(
+				array( 'q' => 'How much does a WordPress care plan cost?', 'a' => 'From $129 a month. Tell me about your site and you get a plan and a price in writing.' ),
 				array( 'q' => 'Do I need a care plan after launch?', 'a' => 'No. Every project includes thirty days of fixes, and a care plan is optional after that.' ),
 				array( 'q' => 'What does the plan cover?', 'a' => 'Updates, backups, security monitoring, speed and technical SEO.' ),
 				array( 'q' => 'What happens if something breaks?', 'a' => 'Email me. I reply within twelve hours.' ),
@@ -468,7 +503,7 @@ function jd_services_overview() {
 
 	return array(
 		'hero'     => array(
-			'title'   => 'What I build',
+			'title'   => 'Web development services',
 			'lede'    => 'Six things I do properly, rather than everything done adequately. You work with me directly on all of them.',
 			'price'   => count( $catalog ) . ' services',
 			'note'    => 'one developer, start to finish',

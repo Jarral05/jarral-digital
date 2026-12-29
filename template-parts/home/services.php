@@ -23,7 +23,7 @@ $jd_catalog = jd_service_catalog();
 	<div class="wrap">
 		<div class="sec-head">
 			<div class="sec-title">
-				<h2>What I build</h2>
+				<h2>WordPress, web apps and automation</h2>
 			</div>
 			<p>Six things I do properly, rather than everything done adequately. You work with me directly on all of them.</p>
 		</div>

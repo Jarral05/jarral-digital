@@ -23,7 +23,7 @@ while ( have_posts() ) :
 			null,
 			array(
 				'crumbs' => jd_page_trail(),
-				'title'  => get_the_title(),
+				'title'  => 'White-label WordPress development for agencies',
 				'lede'   => $jd_offer['lede'],
 				'meta'   => $jd_offer['meta'],
 				'aside'  => jd_part( 'template-parts/example-steps', $jd_offer['example'] ),

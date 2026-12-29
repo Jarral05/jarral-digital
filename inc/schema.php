@@ -111,6 +111,22 @@ function jd_schema_remap( $value, $aliases ) {
 	return $value;
 }
 
+/**
+ * Titles arrive written for HTML ("Form &amp; PDF"), but JSON-LD is not HTML.
+ * Tags go after decoding, so "&lt;/script&gt;" can't turn into a real tag.
+ */
+function jd_schema_plain_text( $value ) {
+	if ( ! is_array( $value ) ) {
+		return $value;
+	}
+	foreach ( $value as $key => $child ) {
+		$value[ $key ] = is_string( $child ) && in_array( $key, array( 'name', 'headline', 'description', 'caption' ), true )
+			? wp_strip_all_tags( html_entity_decode( $child, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) )
+			: jd_schema_plain_text( $child );
+	}
+	return $value;
+}
+
 /** Build the graph with or without Rank Math. */
 function jd_schema_graph( $data = array() ) {
 	if ( is_admin() || is_feed() || is_404() || is_search() || ( is_singular() && post_password_required() ) ) {
@@ -296,7 +312,7 @@ function jd_schema_graph( $data = array() ) {
 			$data['jd_article']['image'] = $image;
 		}
 	}
-	return jd_schema_remap( $data, $aliases );
+	return jd_schema_plain_text( jd_schema_remap( $data, $aliases ) );
 }
 
 function jd_rank_math_schema( $data ) {

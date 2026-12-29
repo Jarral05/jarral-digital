@@ -36,6 +36,13 @@ function analytics_html() {
 	return ob_get_clean();
 }
 $ids = json_decode( file_get_contents( dirname( $root ) . '/fixture-ids.json' ), true );
+$plain = jd_schema_plain_text( array(
+	'name' => 'Form &amp; PDF', 'url' => 'https://example.com/?a=1&amp;b=2',
+	'deep' => array( 'headline' => 'Firm&#8217;s &lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt; portal' ),
+) );
+check( 'Form & PDF' === $plain['name'], 'Schema names are plain text, not HTML codes' );
+check( 'https://example.com/?a=1&amp;b=2' === $plain['url'], 'Schema addresses are left alone' );
+check( str_starts_with( $plain['deep']['headline'], "Firm\u{2019}s" ) && ! str_contains( $plain['deep']['headline'], '<' ), 'Decoded headlines cannot contain a tag' );
 $mods = get_theme_mods();
 $blog_name = get_option( 'blogname' );
 try {

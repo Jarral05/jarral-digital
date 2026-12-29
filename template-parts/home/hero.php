@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="wrap hero-grid">
 		<div class="hero-copy">
 			<h1>Websites and web apps that actually do the work</h1>
-			<p class="lede">Custom WordPress, headless builds, client portals and AI automation for professional services firms across the US, UK, Europe and the Gulf.</p>
+			<p class="lede">Your WordPress and web app developer for professional services firms in the US, UK, Europe and the Gulf: custom sites, client portals, document automation and AI agents.</p>
 
 			<div class="hero-actions">
 				<a href="#estimator" class="btn btn-invert hx-cta">See your price in 2 taps</a>

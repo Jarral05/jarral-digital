@@ -3,6 +3,22 @@
 All notable changes to this project.
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [SemVer](https://semver.org/).
 
+## [1.10.6] - 2026-12-29
+
+### Added
+- Service pages: a question buyers search for with a short answer, a price
+  question, and links to one or two examples of that service.
+
+### Changed
+- Headings say what the page is about: Services, WordPress development, care
+  plans and the page for agencies. Homepage: the line under the heading and the
+  heading above the services.
+
+### Fixed
+- The WordPress page no longer names two earlier projects.
+- The data for search engines (JSON-LD) had HTML codes in names and headlines,
+  such as "&amp;" for "&". They are plain text now. Nothing visible changes.
+
 ## [1.10.5] - 2026-12-29
 
 ### Changed
